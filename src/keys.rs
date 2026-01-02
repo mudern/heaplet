@@ -381,16 +381,16 @@ mod tests {
         store.kv().set("b", &2_i64).unwrap();
 
         // renamenx should fail if dest exists
-        assert_eq!(store.keys().renamenx("a", "b").unwrap(), false);
+        assert!(!store.keys().renamenx("a", "b").unwrap());
 
         // expire on missing
-        assert_eq!(store.keys().expire("missing", 1), false);
+        assert!(!store.keys().expire("missing", 1));
 
         // ttl on existing without expire
         assert_eq!(store.keys().ttl("a"), Some(-1));
 
         // persist on key without ttl
-        assert_eq!(store.keys().persist("a"), true);
+        assert!(store.keys().persist("a"));
 
         // scan cursor out of range should return empty and cursor=0
         let p = store.keys().scan(ScanCursor(10_000), None, 10);

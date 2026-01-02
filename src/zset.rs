@@ -586,7 +586,7 @@ mod tests {
         let z = store.zset("z");
 
         assert_eq!(z.zpopmax::<String>().unwrap(), None);
-        assert_eq!(z.zrem(&"missing").unwrap(), false);
+        assert!(!z.zrem(&"missing").unwrap());
         assert_eq!(z.zrank(&"missing").unwrap(), None);
 
         z.zadd(1.0, &"a").unwrap();

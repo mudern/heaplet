@@ -307,11 +307,11 @@ fn kv_edges_mget_empty_and_setxx_missing() {
     assert!(out.is_empty());
 
     // setxx should fail if missing
-    assert_eq!(store.kv().setxx("missing", &1_i64).unwrap(), false);
+    assert!(!store.kv().setxx("missing", &1_i64).unwrap());
 
     // setnx should succeed once then fail
-    assert_eq!(store.kv().setnx("nx", &1_i64).unwrap(), true);
-    assert_eq!(store.kv().setnx("nx", &2_i64).unwrap(), false);
+    assert!(store.kv().setnx("nx", &1_i64).unwrap());
+    assert!(!store.kv().setnx("nx", &2_i64).unwrap());
 
     let v: Option<i64> = store.kv().get("nx").unwrap();
     assert_eq!(v, Some(1));
@@ -393,7 +393,7 @@ fn set_edges_remove_missing_and_pop_empty() {
     let s = store.set("s");
 
     // remove missing
-    assert_eq!(s.srem(&"x").unwrap(), false);
+    assert!(!s.srem(&"x").unwrap());
 
     // pop empty
     let v: Option<String> = s.spop().unwrap();
