@@ -1,0 +1,18 @@
+[package]
+name = "heaplet"
+version = "0.1.0"
+edition = "2024"
+
+description = "A small, in-process, Redis-inspired in-memory store for Rust."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/mudern/heaplet"
+homepage = "https://github.com/mudern/heaplet"
+documentation = "https://docs.rs/heaplet"
+keywords = ["redis", "in-memory", "cache", "kv", "store"]
+categories = ["data-structures", "caching", "database", "concurrency"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+bincode = "1"
+ordered-float = "4"
